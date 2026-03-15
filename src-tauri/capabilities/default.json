@@ -1,0 +1,14 @@
+{
+  "identifier": "default",
+  "description": "Default capabilities for DevBox",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "core:app:default",
+    "core:event:default",
+    "core:path:default",
+    "core:window:default",
+    "store:default",
+    "log:default"
+  ]
+}

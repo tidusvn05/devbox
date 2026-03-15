@@ -1,0 +1,85 @@
+[package]
+name = "devbox"
+version = "0.1.0"
+description = "DevBox - Developer Environment Connection Manager"
+authors = ["DevBox Team"]
+license = "MIT"
+edition = "2021"
+rust-version = "1.77.2"
+
+[lib]
+name = "devbox_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.5.6", features = [] }
+
+[dependencies]
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_yaml = "0.9"
+
+# Local database
+rusqlite = { version = "0.31", features = ["bundled"] }
+
+# Security
+keyring = { version = "3", features = ["apple-native", "windows-native", "sync-secret-service"] }
+aes-gcm = "0.10"
+argon2 = "0.5"
+zeroize = { version = "1", features = ["derive"] }
+sha2 = "0.10"
+
+# Identifiers & time
+uuid = { version = "1", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+log = "0.4"
+
+# Async traits & errors
+async-trait = "0.1"
+thiserror = "2"
+
+# Tauri
+tauri = { version = "2.10.3", features = ["unstable"] }
+tauri-plugin-store = "2"
+tauri-plugin-log = "2"
+
+# SSH
+russh = "0.46"
+
+# Database drivers
+tokio-postgres = { version = "0.7", features = ["with-serde_json-1", "with-uuid-1", "with-chrono-0_4"] }
+postgres-native-tls = "0.5"
+native-tls = "0.2"
+mysql_async = "0.34"
+mongodb = "3"
+redis = { version = "0.27", features = ["tokio-comp", "cluster-async"] }
+elasticsearch = "8.15.0-alpha.1"
+
+# Cloud & messaging
+aws-sdk-s3 = "1"
+reqwest = { version = "0.12", features = ["json", "native-tls"] }
+lapin = "2"
+rdkafka = { version = "0.36", features = ["cmake-build"] }
+async-nats = "0.38"
+lettre = { version = "0.11", features = ["tokio1-native-tls"] }
+
+futures = "0.3"
+
+# Config parsing
+dotenvy = "0.15"
+toml = "0.8"
+ignore = "0.4"
+globset = "0.4"
+dirs-next = "2.0"
+url = "2"
+
+[dev-dependencies]
+tempfile = "3"
