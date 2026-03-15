@@ -6,9 +6,6 @@ export default defineNuxtConfig({
   devServer: {
     port: 3000,
   },
-  future: {
-    compatibilityVersion: 4,
-  },
   compatibilityDate: '2025-01-01',
   vite: {
     clearScreen: false,
